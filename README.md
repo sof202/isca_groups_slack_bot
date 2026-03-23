@@ -25,3 +25,28 @@ nodes break at the same time, this is sufficient to see if all nodes are
 There is also some rare occurences where groups are indeed set, but with the
 wrong gids? This gets `groups` all upset. I've decided to log this properly
 and address it when it crops up.
+
+## Setup
+
+You'll need to create a file called `.slack_config` that has the format:
+
+```
+export SLACK_TOKEN="" # token for the bot
+export CHANNEL_ID=""  # channel id
+```
+
+You'll also need to invite the bot (and create the bot) to the channel.
+
+## Starting
+
+You need to run the bot script with `nohup` like this:
+
+```
+nohup ./isca_bot.sh 2>&1 1>logs/slurm_cron.log &
+```
+
+## Future
+
+I don't really care right now, but if anyone else would ever need to run this,
+they would need to update the script paths possibly (unless they want to use
+the same directory name as me).
