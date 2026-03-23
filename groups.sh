@@ -11,7 +11,7 @@
 #SBATCH --error=/dev/null
 #SBATCH --job-name=groups
 
-groups_output=groups
+groups_output=$(groups)
 groups_exit=$?
 
 if [[ $groups_exit -eq 0 ]]; then

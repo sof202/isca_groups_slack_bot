@@ -26,11 +26,11 @@ wait_for_job() {
                 return "$EXIT_CODE"
                 ;;
             PENDING|RUNNING|COMPLETING)
-                sleep 60  # poll every minute
+                sleep 5
                 ;;
             *)
                 echo "Unknown state: $STATE" >> "$LOG_FILE"
-                sleep 60
+                sleep 5
                 ;;
         esac
     done
@@ -112,6 +112,7 @@ while true; do
 
     SUBMIT_OUTPUT=$(sbatch "$SLURM_JOB_SCRIPT" 2>&1)
     JOB_ID=$(echo "$SUBMIT_OUTPUT" | grep -o '[0-9]*$')
+    sleep 5
 
     wait_for_job "${JOB_ID}"
     JOB_EXIT_CODE=$?
