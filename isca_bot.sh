@@ -101,7 +101,7 @@ post_or_update() {
             https://slack.com/api/chat.postMessage)
 
         echo "$RESPONSE" >> "$LOG_FILE"
-        echo "$RESPONSE" | grep -o '"ts":"[^"]*"' | cut -d'"' -f4 > "$TS_FILE"
+        echo "$RESPONSE" | grep -o '"ts":"[^"]*"' | cut -d'"' -f4 | head -1 > "$TS_FILE"
     fi
 }
 
