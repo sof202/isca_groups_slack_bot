@@ -50,3 +50,8 @@ nohup ./isca_bot.sh 2>&1 1>logs/slurm_cron.log &
 I don't really care right now, but if anyone else would ever need to run this,
 they would need to update the script paths possibly (unless they want to use
 the same directory name as me).
+
+You'd also want to replace the `getNode` command that is used in the bot
+script. This is a custom command that I've created that retrieves the node
+for a particular job (provided only 1 node was requested). This can be replaced
+by some grep and awk command piping.
