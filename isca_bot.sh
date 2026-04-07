@@ -101,6 +101,7 @@ post_or_update() {
             https://slack.com/api/chat.postMessage)
 
         echo "$RESPONSE" >> "$LOG_FILE"
+        echo "" >> "$LOG_FILE"
         echo "$RESPONSE" | grep -o '"ts":"[^"]*"' | cut -d'"' -f4 | head -1 > "$TS_FILE"
     fi
 }
@@ -112,6 +113,7 @@ while true; do
 
     SUBMIT_OUTPUT=$(sbatch "$SLURM_JOB_SCRIPT" 2>&1)
     JOB_ID=$(echo "$SUBMIT_OUTPUT" | grep -o '[0-9]*$')
+    NODE=$(getNode "${JOB_ID}")
     sleep 5
 
     wait_for_job "${JOB_ID}"
@@ -124,11 +126,11 @@ while true; do
     elif [ "${JOB_EXIT_CODE}" -eq 1 ]; then
         STATUS="❌ FAILED"
         MESSAGE="ISCA is not setting groups properly"
-        echo "[$(date)] Job failed: ${MESSAGE}" >> "$LOG_FILE"
+        echo "[$(date)] Job (ID: ${JOB_ID}, NODE: ${NODE}) failed: ${MESSAGE}" >> "$LOG_FILE"
     else
         STATUS="❌ FAILED"
         MESSAGE="The groups command itself failed (invalid group ids set)"
-        echo "[$(date)] Job failed: ${MESSAGE}" >> "$LOG_FILE"
+        echo "[$(date)] Job (ID: ${JOB_ID}, NODE: ${NODE}) failed: ${MESSAGE}" >> "$LOG_FILE"
     fi
 
     PAYLOAD=$(build_payload "$STATUS" "$JOB_ID" "$MESSAGE")
